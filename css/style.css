@@ -1,0 +1,509 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ==========================================================================
+   CSS Variables for Two-Track Themes
+   ========================================================================== */
+
+:root {
+    /* === Base Shared Variables === */
+    --max-width: 480px;
+    /* Mobile optimal width */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+    --space-2xl: 100px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* Animation offsets */
+    --fade-offset: 30px;
+}
+
+/* === Theme 1: Greenery (Friends / Casual) === */
+[data-theme="friends"] {
+    /* Colors */
+    --color-bg: #FCFBF9;
+    --color-bg-alt: #F4F5F0;
+    --color-bg-card: #FFFFFF;
+    --color-primary: #8CA08A;
+    /* Sage Green */
+    --color-primary-light: #B5C4B4;
+    --color-text-main: #4A4E4D;
+    --color-text-sub: #7D8582;
+    --color-text-accent: #6B7B6A;
+    --color-border: #E8EAE6;
+
+    /* Typography */
+    --font-sans: 'Pretendard', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    /* Soft serif for English */
+    --font-korean-main: var(--font-sans);
+    --font-korean-title: var(--font-sans);
+
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 600;
+
+    /* Layout Specifics */
+    --border-radius-card: 24px;
+    --shadow-card: 0 4px 20px rgba(140, 160, 138, 0.08);
+}
+
+/* === Theme 2: Classic B&W (Formal / Classic) === */
+[data-theme="formal"] {
+    /* Colors */
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F9F9F9;
+    --color-bg-card: #FFFFFF;
+    --color-primary: #1A1A1A;
+    /* Classic Black */
+    --color-primary-light: #555555;
+    --color-text-main: #222222;
+    --color-text-sub: #666666;
+    --color-text-accent: #B89768;
+    /* Elegant Gold */
+    --color-border: #E5E5E5;
+
+    /* Typography */
+    --font-sans: 'Pretendard', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    /* Classic elegant serif */
+    --font-korean-main: 'Nanum Myeongjo', serif;
+    /* Formal Korean serif */
+    --font-korean-title: 'Nanum Myeongjo', serif;
+
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 700;
+    --weight-bold: 800;
+
+    /* Layout Specifics */
+    --border-radius-card: 4px;
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #f0f0f0;
+    /* Desktop background */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-korean-main);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   App Shell & Layout
+   ========================================================================== */
+
+#app-container {
+    width: 100%;
+    max-width: var(--max-width);
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--color-bg);
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+section {
+    padding: var(--space-xl) var(--space-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Typography Helpers
+   ========================================================================== */
+
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-accent {
+    color: var(--color-text-accent);
+}
+
+.text-muted {
+    color: var(--color-text-sub);
+}
+
+.title-main {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin-bottom: var(--space-xs);
+    color: var(--color-primary);
+}
+
+.title-sub {
+    font-family: var(--font-korean-title);
+    font-size: 1rem;
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.2em;
+    color: var(--color-text-sub);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Cover Section
+   ========================================================================== */
+
+.cover-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Full viewport height */
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cover-image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: var(--color-bg-alt);
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    /* Parallax effect base */
+    transform: scale(1.05);
+    transition: transform 0.1s ease-out;
+}
+
+/* Gradient overlay for text readability */
+.cover-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 3;
+    margin-top: auto;
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    color: #ffffff;
+    /* Always white over image */
+}
+
+/* Theme specific overrides for cover content */
+[data-theme="friends"] .cover-content {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="formal"] .cover-content {
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+}
+
+.cover-names {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: var(--space-sm);
+    letter-spacing: 0.05em;
+}
+
+.cover-date-location {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   Greeting Section
+   ========================================================================== */
+
+.greeting-section {
+    background-color: var(--color-bg);
+    text-align: center;
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+}
+
+.greeting-title {
+    margin-bottom: var(--space-lg);
+}
+
+.greeting-text {
+    font-size: 1.05rem;
+    line-height: 2;
+    margin-bottom: var(--space-xl);
+    word-break: keep-all;
+    color: var(--color-text-main);
+}
+
+.greeting-parents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    font-family: var(--font-korean-main);
+}
+
+.parent-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 1.1rem;
+}
+
+.parent-title {
+    color: var(--color-text-sub);
+    font-size: 0.9rem;
+    width: 60px;
+    text-align: right;
+}
+
+.parent-names {
+    font-weight: var(--weight-medium);
+    display: flex;
+    gap: 8px;
+}
+
+.relation {
+    color: var(--color-text-sub);
+    font-size: 0.95rem;
+    margin: 0 4px;
+}
+
+.bride-groom-name {
+    font-weight: var(--weight-bold);
+    color: var(--color-primary);
+    width: 50px;
+    text-align: left;
+}
+
+/* ==========================================================================
+   Image Banner Section
+   ========================================================================== */
+
+.banner-section {
+    padding: 0;
+    height: 60vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: var(--color-bg-alt);
+}
+
+/* ==========================================================================
+   Information (Date & Location) Section
+   ========================================================================== */
+
+.info-section {
+    background-color: var(--color-bg-alt);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+}
+
+.info-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--border-radius-card);
+    padding: var(--space-xl) var(--space-md);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    margin-bottom: var(--space-md);
+    transition: var(--transition);
+}
+
+.info-card-title {
+    font-family: var(--font-korean-title);
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    font-weight: var(--weight-bold);
+}
+
+.info-detail {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-main);
+    margin-bottom: var(--space-sm);
+}
+
+.info-sub-detail {
+    font-size: 0.95rem;
+    color: var(--color-text-sub);
+    font-family: var(--font-sans);
+}
+
+.btn-map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-primary-light);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    border-radius: 30px;
+    margin-top: var(--space-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+[data-theme="friends"] .btn-map {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+[data-theme="friends"] .btn-map:hover {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+[data-theme="formal"] .btn-map {
+    border-radius: 4px;
+    border-color: var(--color-text-main);
+    color: var(--color-text-main);
+}
+
+[data-theme="formal"] .btn-map:hover {
+    background-color: var(--color-text-main);
+    color: #fff;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(var(--fade-offset));
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animations */
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+/* ==========================================================================
+   Portfolio Controller (Floating Button)
+   ========================================================================== */
+
+.portfolio-controller {
+    position: fixed;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    z-index: 9999;
+}
+
+.theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.theme-icon {
+    font-size: 18px;
+}
+
+/* Mobile specific controller adjustments */
+@media (max-width: 768px) {
+    .portfolio-controller {
+        bottom: 20px;
+        right: 20px;
+    }
+}

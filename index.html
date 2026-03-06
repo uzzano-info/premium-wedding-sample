@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="friends">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>JIN & YOO Wedding Invitation</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- App Container -->
+    <div id="app-container">
+
+        <!-- 1. Cover Section -->
+        <section class="cover-section">
+            <div class="cover-image-container">
+                <img id="img-main" src="assets/images/greenery_main_1772691887429.png" alt="Wedding Cover"
+                    class="cover-image">
+                <div class="cover-overlay"></div>
+            </div>
+            <div class="cover-content animate-fade-up">
+                <h1 id="cover-title" class="cover-names">우리 드디어 결혼해!</h1>
+                <p id="cover-subtitle" class="cover-date-location">JIN & YOO</p>
+                <div
+                    style="margin-top: 24px; font-family: var(--font-sans); font-size: 0.95rem; letter-spacing: 0.15em; font-weight: 300;">
+                    2026. 10. 24. SAT 12:30 PM<br>
+                    더 리버사이드 호텔, 7F 콘서트홀
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Greeting Section -->
+        <section class="greeting-section">
+            <div class="greeting-title animate-fade-up">
+                <h2 class="title-sub">Invitation</h2>
+                <h3 class="title-main">초대합니다</h3>
+            </div>
+
+            <p id="greeting-content" class="greeting-text animate-fade-up delay-100">
+                대학 새내기 때 만나 투닥거리던 저희가<br>
+                어느덧 7년이라는 시간을 함께 걷고,<br>
+                이제 평생의 짝꿍이 되기로 했습니다.<br><br>
+                바쁘시겠지만 오셔서 맛있는 밥도 드시고,<br>
+                저희의 새로운 출발을 축하해주세요!<br>
+                재밌게 놀다 가실 수 있게 준비할게요.
+            </p>
+
+            <div class="greeting-parents animate-fade-up delay-200">
+                <div class="parent-row">
+                    <span class="parent-names">정지훈 · 이수아</span>
+                    <span class="parent-title">의</span>
+                    <span class="relation">장남</span>
+                    <span class="bride-groom-name">진</span>
+                </div>
+                <div class="parent-row">
+                    <span class="parent-names">김도형 · 박민영</span>
+                    <span class="parent-title">의</span>
+                    <span class="relation">장녀</span>
+                    <span class="bride-groom-name">유리</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Image Banner 1 -->
+        <section class="banner-section animate-fade-up">
+            <img id="img-sub1" src="assets/images/greenery_sub1_1772691902591.png" alt="Wedding Details"
+                class="banner-image">
+        </section>
+
+        <!-- 4. Information Section -->
+        <section class="info-section">
+            <div class="greeting-title animate-fade-up text-center">
+                <h2 class="title-sub">Location</h2>
+                <h3 class="title-main">오시는 길</h3>
+            </div>
+
+            <div class="info-card animate-fade-up delay-100">
+                <h4 class="info-card-title">더 리버사이드 호텔</h4>
+                <p class="info-detail">서울 서초구 강남대로107길 6<br>7층 콘서트홀</p>
+                <p class="info-sub-detail">지하철 3호선/신분당선 신사역 5번 출구 (도보 3분)</p>
+
+                <button id="main-btn" class="btn-map">오시는 길 보기 🗺️</button>
+            </div>
+
+            <div class="info-card animate-fade-up delay-200" style="margin-top: 24px;">
+                <h4 class="info-card-title">마음 전하실 곳</h4>
+                <p class="info-detail" style="font-size: 0.95rem; margin-bottom: 0;">참석이 어려우신 분들을 위해<br>조심스레 계좌번호를 남깁니다.
+                </p>
+                <!-- 계좌 아코디언 컴포넌트 더미 -->
+                <div
+                    style="margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 16px; color: var(--color-text-sub); font-size: 0.9rem;">
+                    신랑측 계좌번호 보기 ▿<br><br>
+                    신부측 계좌번호 보기 ▿
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Image Banner 2 -->
+        <section class="banner-section animate-fade-up">
+            <img id="img-sub2" src="assets/images/greenery_sub2_1772691920437.png" alt="Wedding Couples"
+                class="banner-image">
+        </section>
+
+        <!-- Footer -->
+        <footer
+            style="text-align: center; padding: 40px 20px 80px; background-color: var(--color-bg); color: var(--color-text-sub); font-size: 0.8rem; letter-spacing: 0.05em;">
+            <p>Made with ❤️ for JIN & YOO</p>
+            <p style="margin-top: 8px;">© 2026 Premium Wedding Invitation.</p>
+        </footer>
+
+    </div>
+
+    <!-- Portfolio Presentation Controller (Fixed) -->
+    <div class="portfolio-controller">
+        <button id="theme-toggle-btn" class="theme-toggle-btn">
+            <span id="theme-icon" class="theme-icon">🌿</span>
+            <span id="theme-btn-text">격식 모드로 보기</span>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
